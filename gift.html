@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Món quà Valentine</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            z-index: 2;
+        }
+
+        img {
+            width: 300px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            background: white;
+            color: #ff4b5c;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* trái tim */
+        .heart {
+            position: absolute;
+            top: -10px;
+            color: #ff2e63;
+            font-size: 20px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Quà của chồng nèe 🎁</h1>
+    <p>Mật khẩu gồm 8 chữ số nha chồngg</p>
+
+    <!-- thay ảnh của bạn -->
+    <img src="longdz.jpg">
+
+    <br>
+
+    <button class="btn" onclick="openCanva()">Mở quà</button>
+</div>
+
+<script>
+    function openCanva(){
+        window.open("https://baolongdzai.my.canva.site/", "_blank");
+    }
+
+    // tạo trái tim rơi
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
